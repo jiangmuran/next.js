@@ -229,7 +229,10 @@ async function createComponentTreeInternal(
     ? (layoutOrPageMod as AppSegmentConfig).unstable_instant
     : undefined
   /** Whether this segment should use a runtime prefetch instead of a static prefetch. */
-  const hasRuntimePrefetch = instantConfig?.mode === 'runtime'
+  const hasRuntimePrefetch =
+    instantConfig && typeof instantConfig === 'object'
+      ? instantConfig.mode === 'runtime'
+      : false
 
   const [Forbidden, forbiddenStyles] =
     authInterrupts && forbidden
